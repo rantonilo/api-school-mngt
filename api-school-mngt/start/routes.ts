@@ -41,20 +41,22 @@ router.group(() => {
     // Scanner QR et consulter présences
     router.post('/attendances/scan', '#controllers/attendances_controller.scan')
     router.get('/attendances', '#controllers/attendances_controller.index')
+
+    // Consultation des étudiants (lecture seule pour professeurs)
+    router.get('/students', '#controllers/students_controller.index')
+    router.get('/students/:id', '#controllers/students_controller.show')
   })
 
   // ============================================
   // Routes ADMIN UNIQUEMENT
   // ============================================
   router.group(() => {
-    // Gestion des étudiants (CRUD complet)
-    router.get('/students', '#controllers/students_controller.index')
+    // Gestion des étudiants (création, modification, suppression)
     router.post('/students', '#controllers/students_controller.store')
-    router.get('/students/:id', '#controllers/students_controller.show')
     router.put('/students/:id', '#controllers/students_controller.update')
     router.patch('/students/:id', '#controllers/students_controller.update')
     router.delete('/students/:id', '#controllers/students_controller.destroy')
-    
+
     // Générer/Régénérer QR code
     router.post('/students/:id/qr-code', '#controllers/students_controller.generateQr')
 

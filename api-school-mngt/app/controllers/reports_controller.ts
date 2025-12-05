@@ -1,7 +1,7 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import Attendance from '#models/attendance'
-import AttendanceSheet from '#models/attendance_sheet'
-import Student from '#models/student'
+//import AttendanceSheet from '#models/attendance_sheet'
+//import Student from '#models/student'
 import { DateTime } from 'luxon'
 
 export default class ReportsController {
