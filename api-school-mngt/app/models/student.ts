@@ -11,10 +11,43 @@ export default class Student extends BaseModel {
   declare studentNumber: string
 
   @column()
-  declare fullName: string
+  declare lastName: string
 
   @column()
-  declare class: string
+  declare firstName: string
+
+  @column()
+  declare gender: 'M' | 'F' | 'Autre'
+
+  @column.date()
+  declare birthDate: DateTime
+
+  @column()
+  declare birthPlace: string | null
+
+  @column()
+  declare address: string | null
+
+  @column()
+  declare email: string
+
+  @column()
+  declare phone: string
+
+  @column()
+  declare emergencyContactName: string | null
+
+  @column()
+  declare emergencyContactPhone: string | null
+
+  @column()
+  declare program: string
+
+  @column()
+  declare level: string
+
+  @column()
+  declare academicYear: string
 
   @column()
   declare qrCode: string
@@ -27,4 +60,9 @@ export default class Student extends BaseModel {
 
   @hasMany(() => Attendance)
   declare attendances: HasMany<typeof Attendance>
+
+  // Computed property pour le nom complet
+  get fullName() {
+    return `${this.firstName} ${this.lastName}`
+  }
 }
